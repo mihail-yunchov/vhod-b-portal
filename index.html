@@ -874,8 +874,13 @@ function mrDelta_(cur, prev, prevKey){
 }
 function monthlyReportHtml_(rep, idx){
   var m = rep.months[idx], prev = idx > 0 ? rep.months[idx - 1] : null;
-  var endLabel = m.partial ? 'Касова наличност към днес' : 'Касова наличност в края на месеца';
-  var h = '<div class="mr-block"><div class="mr-h">Касова наличност от предходния период</div>'
+  // (04.12.2026, Евелина) Наличностите са с дата, за да не се бъркат с „Каса“ (тя е към днес): началото — към последния
+  // ден на предходния месец, краят — към последния ден на месеца, а в текущия месец — към днес.
+  var mp = String(m.key).split('-'), my = Number(mp[0]), mm = Number(mp[1]);
+  function mrDate_(x){ return ('0' + x.getDate()).slice(-2) + '.' + ('0' + (x.getMonth() + 1)).slice(-2) + '.' + x.getFullYear(); }
+  var openLabel = 'Касова наличност от предходния период (към ' + mrDate_(new Date(my, mm - 1, 0)) + ')';
+  var endLabel = m.partial ? 'Касова наличност към днес (' + mrDate_(new Date()) + ')' : 'Касова наличност към ' + mrDate_(new Date(my, mm, 0));
+  var h = '<div class="mr-block"><div class="mr-h">' + escapeHtml(openLabel) + '</div>'
     + mrRow_('Поддръжка на ЕС (ФУП)', m.open.fup) + mrRow_('Ремонт и обновяване (ФРО)', m.open.fro) + mrRow_('Общо', m.open.fup + m.open.fro, 'tot') + '</div>';
   h += '<div class="mr-block"><div class="mr-h">Приходи на етажната собственост</div>'
     + mrRow_('Приходи ФУП', m.inc.fup) + mrRow_('Приходи ФРО', m.inc.fro)
@@ -909,7 +914,7 @@ function monthlySectionHtml_(d){
     + '<div class="mr-nav"><button id="mrPrev" onclick="mrStep(-1)" aria-label="Предишен месец">‹</button><div class="mr-month" id="mrTitle"></div>'
     + '<button id="mrNext" onclick="mrStep(1)" aria-label="Следващ месец">›</button></div>'
     + '<div class="mr-card" id="mrBody"></div>'
-    + '<div class="mr-note">Отчетът е от ' + escapeHtml(monthNameLong_(rep.fromKey)) + ' — оттогава плащанията и разходите се нанасят с реалните им дати. Наличността в края на текущия месец е същата като „Каса“ в „Бюджет на входа“.</div></div>';
+    + '<div class="mr-note">Отчетът е от ' + escapeHtml(monthNameLong_(rep.fromKey)) + ' — оттогава плащанията и разходите се нанасят с реалните им дати. Наличността „към днес“ (текущият месец) е същата като „Каса“ в „Бюджет на входа“; за завършен месец — към последния му ден.</div></div>';
 }
 // По подразбиране: последният завършен месец (ако текущият е единственият — него).
 function mrInit_(d){
