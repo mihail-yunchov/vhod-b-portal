@@ -584,19 +584,20 @@ function drawAdminChart(d){
   }
   if (window.__adminChart) { window.__adminChart.destroy(); window.__adminChart = null; }
   if (!list.length) {
-    box.innerHTML = '<div class="chart-note" style="padding:30px 0">Няма обекти със задължения за текущото и следващото тримесечие. 🎉</div>';
+    box.innerHTML = '<div class="chart-note" style="padding:30px 0">Няма обекти със задължения. 🎉</div>';
     return;
   }
+  // (10.12.2026) Без думата "тримесечие" в легендата: "До декември 2026" / "Следваща вноска Яну – Мар 2027".
   var qp = d.quarterPeriods || {};
-  var curTxt = qp.current ? quarterLabel_(qp.current.startKey, qp.current.endKey) : 'текущо тримесечие';
-  var nextTxt = qp.next ? quarterLabel_(qp.next.startKey, qp.next.endKey) : 'следващо тримесечие';
+  var curTxt = qp.current ? 'До ' + monthNameLong_(qp.current.endKey) : 'Дължимо';
+  var nextTxt = 'Следваща вноска' + (qp.next ? ' ' + quarterLabel_(qp.next.startKey, qp.next.endKey) : '');
   box.innerHTML = '<canvas id="allDebtorsChart"></canvas>';
   box.style.height = Math.max(300, 34 * list.length + 40) + 'px';
   var ctx = document.getElementById('allDebtorsChart').getContext('2d');
   var maxVal = Math.max.apply(null, list.map(function(x){ return x.due + x.rest + x.next; }));
   var sets = [
-    { label: 'Тримесечие ' + curTxt, color: '#d97706', get: function(x){ return x.due + x.rest; } },
-    { label: 'Следващо ' + nextTxt, color: '#1fb5c3', get: function(x){ return x.next; } }
+    { label: curTxt, color: '#d97706', get: function(x){ return x.due + x.rest; } },
+    { label: nextTxt, color: '#1fb5c3', get: function(x){ return x.next; } }
   ];
   // Етикет: дължимо + до кога е платено (+ колко е платено досега на широк екран).
   // На тесен екран: само сума и "до 9.26" (следващото тримесечие личи по цвета/легендата).
@@ -974,7 +975,7 @@ function render(d){
   }
   var dueCardHtml = '';
   if (to) {
-    var toNote = 'до края на тримесечието (' + monthLabel(to.curEndKey) + ')';
+    var toNote = 'до края на ' + monthNameLong_(to.curEndKey);
     dueCardHtml = '<div class="budget-card budget-due">'
       + '<div class="b-label">Дължимо</div><div class="b-val due">' + fmt(to.amount) + '</div>'
       + subHtml(to.fro, to.fup)
@@ -1097,17 +1098,16 @@ function render(d){
     else if (q.isNext) pay = { mode: 'next', amount: q.amount, fromKey: afterPaid || q.startKey, toKey: q.endKey };
     else pay = { mode: 'due', amount: q.amount, overdue: due, fromKey: afterPaid || d.unpaidFrom || q.startKey, toKey: q.endKey };
   }
+  // (10.12.2026, по молба на Евелина) Без думата "тримесечие" за собствениците: надписът е само "Дължимо", а отдолу —
+  // реалният неплатен период ("за октомври 2025 – декември 2026 · 30,00 €/мес."), еднакво с Вход А и Сутерен. Сумите са същите.
   var dueBlockHtml, allTxt = multi ? ' (общо)' : '';
   if (pay.mode === 'due') {
-    var om = s.overdueMonths || 0;
-    var dueMeta = pay.overdue > 0.005
-      ? 'от тях ' + fmt(pay.overdue) + ' са просрочени' + (!multi && om > 0 ? ' (' + om + ' ' + (om === 1 ? 'месец' : 'месеца') + ')' : '')
-      : fmt(d.feePerMonth) + '/мес. — оставащите месеци до края на тримесечието';
-    dueBlockHtml = dueBlock_('За плащане до края на ' + monthNameLong_(pay.toKey) + allTxt, dueMeta, fmt(pay.amount), pay.overdue > 0.005 ? 'owe' : 'soon');
+    var duePeriod = (pay.fromKey && pay.fromKey <= pay.toKey) ? 'за ' + periodText_(pay.fromKey, pay.toKey) : 'до ' + monthNameLong_(pay.toKey);
+    dueBlockHtml = dueBlock_('Дължимо' + allTxt, duePeriod + ' · ' + fmt(d.feePerMonth) + '/мес.', fmt(pay.amount), pay.overdue > 0.005 ? 'owe' : 'soon');
   } else if (pay.mode === 'next') {
-    dueBlockHtml = dueBlock_('Следваща вноска за ' + periodText_(pay.fromKey, pay.toKey) + allTxt, 'Текущото тримесечие е платено ✓', fmt(pay.amount), 'next');
+    dueBlockHtml = dueBlock_('Следваща вноска за ' + periodText_(pay.fromKey, pay.toKey) + allTxt, d.paidThrough ? 'Платено до ' + monthNameLong_(d.paidThrough) + ' ✓' : '', fmt(pay.amount), 'next');
   } else if (pay.mode === 'paid') {
-    dueBlockHtml = dueBlock_('Платено е и следващото тримесечие', d.paidThrough ? 'Платено до ' + monthNameLong_(d.paidThrough) + ' ✓' : '', 'Всичко платено', 'zero');
+    dueBlockHtml = dueBlock_('Дължимо' + allTxt, d.paidThrough ? 'Платено до ' + monthNameLong_(d.paidThrough) + ' ✓' : '', 'Всичко платено', 'zero');
   } else {
     dueBlockHtml = dueBlock_('Дължимо към момента' + allTxt, fmt(d.feePerMonth) + '/мес.' + (!multi && s.overdueMonths > 0 ? ' · ' + s.overdueMonths + ' неплатени месеца' : ''), due > 0 ? fmt(due) : 'Всичко платено', due > 0 ? 'owe' : 'zero');
   }
@@ -1119,7 +1119,7 @@ function render(d){
   var hasPq = s.paidCurrentQuarter != null;
   var pqNum = hasPq ? s.paidCurrentQuarter : (s.paidThisMonth || 0);
   var pqLabel = hasPq
-    ? 'Платили изцяло тримесечието' + (curQ ? ' ' + quarterLabel_(curQ.startKey, curQ.endKey) : '')
+    ? 'Платили изцяло' + (curQ ? ' до ' + monthNameLong_(curQ.endKey) : '')
     : 'Обекти с плащане този месец';
   var statStripHtml = '<div class="stat-strip">'
     + '<div class="stat-chip full' + (pqNum === 0 ? ' warn' : '') + '">'
@@ -1289,7 +1289,7 @@ function render(d){
     + ((SHOW_MY_UNIT || d.isAdmin) ? unitCardHtml + statStripHtml : '')
     + runwayHtml
     + ((SHOW_QUARTER_VIEW_ALL || d.isAdmin) ? '<button class="admin-toggle" id="adminToggleBtn" onclick="toggleAdmin()" aria-expanded="false">'
-        + '<span>📊 Задължения по тримесечия — всички обекти</span>'
+        + '<span>📊 Задължения — всички обекти</span>'
         + '<span class="toggle-hint" id="adminToggleHint">Натисни, за да отвориш ▾</span></button>' : '')
     + '<div id="adminView" class="hidden"><div id="printSection">'
       + '<div class="print-date" id="printDate"></div>'
