@@ -72,9 +72,13 @@ function loadCharts_(){
   .brand h1 em{display:block;font-style:italic;font-weight:600;color:var(--teal-deep)}
   .brand span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 
-  .install-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--grad-soft);border:1px solid var(--border);border-radius:11px;padding:10px 14px;margin-bottom:18px;font-size:12px;font-weight:700;color:var(--navy)}
-  .install-btn{background:var(--navy);color:#fff;border:none;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;font-family:'Nunito Sans',sans-serif;min-height:36px}
-  .install-dismiss{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 6px;line-height:1}
+  .install-box{margin-top:14px}
+  .install-btn{width:100%;min-height:48px;background:var(--surface);color:var(--navy);border:1.5px solid var(--border);border-radius:var(--r);padding:0 16px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:'Nunito Sans',sans-serif}
+  .install-steps{list-style:none;counter-reset:st;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-top:8px;padding:6px 18px;font-size:14.5px;line-height:1.45}
+  .install-steps li{counter-increment:st;display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+  .install-steps li:last-child{border-bottom:none}
+  .install-steps li::before{content:counter(st);flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .install-steps svg{vertical-align:-3px;margin:0 2px}
 
   .gate{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;box-shadow:0 2px 10px rgba(25,33,102,0.06)}
   .gate p{color:var(--muted);font-size:14px;margin-bottom:18px}
@@ -83,6 +87,8 @@ function loadCharts_(){
   input#code:focus{border-color:var(--teal-deep);box-shadow:0 0 0 3px var(--teal-tint)}
   button#enter{flex:0 0 auto;min-height:48px;min-width:64px;max-width:44vw;background:var(--grad-primary);color:#fff;border:none;border-radius:9px;padding:0 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:'Nunito Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   button#enter:disabled{opacity:.5;cursor:not-allowed}
+  .remember{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:8px 0 -12px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
+  .remember input{width:19px;height:19px;accent-color:var(--navy);margin:0}
   .err{color:var(--red);font-size:13px;margin-top:12px;display:none}
   .hidden{display:none}
 
@@ -122,6 +128,17 @@ function loadCharts_(){
   .pay-note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
   .pay-copied{font-size:12px;color:var(--green);font-weight:700;margin-top:2px;display:none}
   .pay-copied.show{display:block}
+
+  .mypay{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:18px;padding:0 16px;box-shadow:0 2px 8px rgba(25,33,102,0.04)}
+  .mypay-head{display:flex;align-items:center;gap:8px;min-height:52px;list-style:none}
+  summary.mypay-head{cursor:pointer}
+  .mypay-head::-webkit-details-marker{display:none}
+  .mypay-title{flex:1 1 auto;font-size:13px;font-weight:700;color:var(--text)}
+  .mypay-last{font-size:13px;color:#47517f;white-space:nowrap}
+  .mypay-last b,.mypay-row b{color:var(--navy);font-weight:800}
+  .mypay-arrow{color:var(--muted);font-size:12px;transition:transform .15s}
+  .mypay[open] .mypay-arrow{transform:rotate(180deg)}
+  .mypay-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:13px;color:#47517f}
 
   .section{margin-bottom:22px}
   .section-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-deep);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
@@ -279,6 +296,9 @@ function loadCharts_(){
   .proto-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .proto-chip{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:6px 12px;min-height:30px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:'Nunito Sans',sans-serif}
   .proto-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .debt-chips{display:flex;gap:8px;margin-bottom:12px}
+  .debt-chip{flex:0 0 auto;min-height:40px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:0 16px;font-size:13px;font-weight:700;color:#47517f;cursor:pointer;font-family:'Nunito Sans',sans-serif}
+  .debt-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
   .proto-type-chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:6px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
   .proto-type-chip.regular{background:var(--green-tint);color:#1f5c2a}
   .proto-type-chip.extra{background:var(--amber-tint);color:#8a5205}
@@ -319,7 +339,7 @@ function loadCharts_(){
 
   @media print{
     body::before, body::after{display:none}
-    .brand, .install-banner, .admin-toggle, .admin-close, .print-btn, .unit-card, .stat-strip, .runway-box, .export-btn, .section:not(#printSection), .logout, .foot, .portal-nav{display:none !important}
+    .brand, .install-box, .admin-toggle, .admin-close, .print-btn, .unit-card, .mypay, .stat-strip, .runway-box, .export-btn, .section:not(#printSection), .logout, .foot, .portal-nav{display:none !important}
     #printSection{display:block !important}
     .wrap{max-width:100%;padding:0}
     #adminView{border:none;box-shadow:none;padding:0}
@@ -335,24 +355,21 @@ function loadCharts_(){
     <span>Портал за собственици</span>
   </div>
 
-  <div id="installBanner" class="install-banner hidden">
-    <span id="installText">📲 Добави портала на началния екран</span>
-    <div style="display:flex;gap:8px">
-      <button id="installBtn" class="install-btn hidden" onclick="doInstall()">Инсталирай</button>
-      <button class="install-dismiss" onclick="dismissInstall()">✕</button>
-    </div>
-  </div>
-
   <div id="gate" class="gate">
     <p>Въведи кода си за достъп.</p>
     <div class="code-row">
       <input id="code" maxlength="6" placeholder="КОД" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text">
       <button id="enter" onclick="checkCode()">Влез</button>
     </div>
+    <label class="remember"><input type="checkbox" id="remember">Запомни ме</label>
     <div class="err" id="err">Невалиден код. Провери го и опитай отново.</div>
   </div>
 
   <div id="result" class="hidden"></div>
+  <div id="installBox" class="install-box hidden">
+    <button class="install-btn" id="installBtn" aria-expanded="false" onclick="doInstall()">📲 Добави портала на телефона</button>
+    <ol class="install-steps hidden" id="installSteps"></ol>
+  </div>
   <div class="foot">Данните се обновяват веднъж месечно, до 10-о число.</div>
 </div>
 
@@ -386,7 +403,7 @@ var SHOW_QUARTER_VIEW_ALL = true;
 // За да се покажат на всички: true.
 var SHOW_MONTHLY_CHART = false; // "Приходи и разходи по месеци"
 var SHOW_CASH_CHART = false;    // "Каса на входа"
-var SHOW_YEARLY = false;        // "Годишен отчет"
+var SHOW_YEARLY = false;        // "Годишен отчет" — от 28.12.2026 скрит и за Касиера (по молба на Мишо)
 var FULL_VIEW_ROLE = 'Касиер';  // ролята в ДОСТЪП (колона I), която вижда и скритите финансови секции
 // (04.12.2026, Мишо) Двете графики по месеци — скрити и за Касиера (месечният отчет ги замества). Връщане: true.
 var CHARTS_FOR_FULL_VIEW = false;
@@ -572,20 +589,29 @@ function toggleAdmin(){
   }
 }
 
+// (28.12.2026) „Дължат“ (по подразбиране) — само обектите с дълг; „Всички“ — и платилите, със следващата им вноска.
+var __debtAll = false;
+function showDebts_(all){ __debtAll = all; drawAdminChart(window.__lastData); }
 function drawAdminChart(d){
   // Админ списък по тримесечия (quarterList от бекенда): дължимо сега + остатък до края на текущото
   // тримесечие; ако текущото е платено — сумата за следващото. Подреден по реда в ДОСТЪП.
-  var list = (d && d.quarterList) || [];
+  var full = (d && d.quarterList) || [], owing = full.filter(function(x){ return x.due + x.rest > 0.005; });
+  var list = __debtAll ? full : owing;
+  var chips = document.getElementById('debtChips');
+  if (chips) chips.innerHTML = [[false, 'Дължат', owing.length], [true, 'Всички', full.length + ((d && d.quarterCovered) || []).length]].map(function(c){
+    return '<button class="debt-chip' + (c[0] === __debtAll ? ' active' : '') + '" aria-pressed="' + (c[0] === __debtAll) + '" onclick="showDebts_(' + c[0] + ')">' + c[1] + ' (' + c[2] + ')</button>';
+  }).join('');
   var box = document.getElementById('allDebtorsBox');
   var covEl = document.getElementById('coveredNote');
   if (covEl) {
-    var cov = (d && d.quarterCovered) || [];
+    var cov = (__debtAll && d && d.quarterCovered) || [];
     covEl.innerHTML = cov.length
       ? '<strong>Платили напред:</strong> ' + cov.map(function(x){ return escapeHtml(shortUnit(x.unit)) + ' (до ' + escapeHtml(monthLabel(x.until)) + ')'; }).join(', ')
       : '';
   }
   if (window.__adminChart) { window.__adminChart.destroy(); window.__adminChart = null; }
   if (!list.length) {
+    box.style.height = 'auto';
     box.innerHTML = '<div class="chart-note" style="padding:30px 0">Няма обекти със задължения. 🎉</div>';
     return;
   }
@@ -594,13 +620,13 @@ function drawAdminChart(d){
   var curTxt = qp.current ? 'До ' + monthNameLong_(qp.current.endKey) : 'Дължимо';
   var nextTxt = 'Следваща вноска' + (qp.next ? ' ' + quarterLabel_(qp.next.startKey, qp.next.endKey) : '');
   box.innerHTML = '<canvas id="allDebtorsChart"></canvas>';
-  box.style.height = Math.max(300, 34 * list.length + 40) + 'px';
+  box.style.height = Math.max(150, 34 * list.length + (list.length > 20 ? 40 : 80)) + 'px';
   var ctx = document.getElementById('allDebtorsChart').getContext('2d');
   var maxVal = Math.max.apply(null, list.map(function(x){ return x.due + x.rest + x.next; }));
   var sets = [
     { label: curTxt, color: '#d97706', get: function(x){ return x.due + x.rest; } },
     { label: nextTxt, color: '#1fb5c3', get: function(x){ return x.next; } }
-  ];
+  ].filter(function(st){ return list.some(function(x){ return st.get(x) > 0.005; }); }); // без празна серия в легендата
   // Етикет: дължимо + до кога е платено (+ колко е платено досега на широк екран).
   // На тесен екран: само сума и "до 9.26" (следващото тримесечие личи по цвета/легендата).
   var narrowAdm = box.clientWidth < 480;
@@ -699,16 +725,32 @@ async function apiCall_(params){
   return res.json();
 }
 
+// ---- "Запомни ме" (28.12.2026) ----
+// По желание на собственика кодът се пази САМО в неговия браузър (localStorage) и порталът се отваря направо. Не важи за
+// Касиер/Домоуправител — техният код дава имената и всички плащания. "Изход" го изтрива; сменен код — също.
+var REMEMBER_KEY = 'vhodB_code';
+function savedCode_(){ try { return localStorage.getItem(REMEMBER_KEY) || ''; } catch (e) { return ''; } }
+function saveCode_(code){ try { if (code) localStorage.setItem(REMEMBER_KEY, code); else localStorage.removeItem(REMEMBER_KEY); } catch (e) {} }
+function logout_(){ saveCode_(''); location.reload(); }
+// Запомнен портал, стоял отворен във фон над 30 мин — презарежда се при връщане, за да не показва стари данни.
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState !== 'visible' || !savedCode_() || !window.__loadedAt) return;
+  var st = document.getElementById('signalText');
+  if (Date.now() - window.__loadedAt > 30 * 60 * 1000 && !(st && st.value.trim())) location.reload();
+});
+
 async function loadStatus(code, silent){
   var errEl = document.getElementById('err');
   if (!silent) errEl.style.display = 'none';
   try {
     var data = await apiCall_({ action: 'getStatus', code: code });
     if (!data.ok) {
+      if (data.error === 'Невалиден код' && code === savedCode_()) { saveCode_(''); document.getElementById('remember').checked = false; }
       if (!silent) { errEl.textContent = data.error || 'Невалиден код.'; errEl.style.display = 'block'; }
       return false;
     }
     window.__activeCode = code;
+    window.__loadedAt = Date.now();
     render(data);
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('result').classList.remove('hidden');
@@ -721,11 +763,16 @@ async function loadStatus(code, silent){
 }
 
 async function checkCode(){
-  var code = document.getElementById('code').value.trim().toUpperCase();
+  var typed = document.getElementById('code').value.trim().toUpperCase();
+  var code = typed || savedCode_(); // празно поле + запомнен код (напр. след прекъсната връзка) = нов опит с него
   var btn = document.getElementById('enter');
   if (!code) return;
   btn.disabled = true; btn.textContent = 'Зареждане...';
-  await loadStatus(code, false);
+  var ok = await loadStatus(code, false);
+  if (ok && typed) {
+    saveCode_(document.getElementById('remember').checked && !window.__lastData.isAdmin ? code : '');
+    resetSessionTimer();
+  }
   btn.disabled = false; btn.textContent = 'Влез';
 }
 
@@ -789,8 +836,8 @@ function todayStr_(){
 var __sessionTimer = null;
 function resetSessionTimer(){
   if (__sessionTimer) clearTimeout(__sessionTimer);
-  // Касиер/Домоуправител — без авто-изход (порталът стои отворен по време на събрание за кворума).
-  if (window.__lastData && window.__lastData.isAdmin) return;
+  // "Запомни ме" и Касиер/Домоуправител — без авто-изход (порталът стои отворен по време на събрание за кворума).
+  if ((window.__lastData && window.__lastData.isAdmin) || savedCode_()) return;
   __sessionTimer = setTimeout(function(){
     if (!document.getElementById('result').classList.contains('hidden')) {
       alert('Сесията изтече поради неактивност. Ще влезеш отново с кода си.');
@@ -807,6 +854,22 @@ function resetSessionTimer(){
 // ---- Кворум на ОС (за всички от 04.12.2026; имената — само за Касиер/Домоуправител) — смята се изцяло в браузъра ----
 // Отметка на един обект отмята автоматично и останалите обекти на СЪЩИЯ собственик (един човек
 // гласува с всичките си идеални части). Може да се коригира ръчно след това.
+// (28.12.2026) Отметките се пазят в браузъра 12 часа (само номера на обекти), за да не се губят при презареждане или нов
+// вход по време на събранието. „Нулирай всички“ ги изтрива.
+var QUORUM_KEY = 'vhodB_kvorum', QUORUM_KEEP_MS = 12 * 60 * 60 * 1000;
+function saveQuorum_(){
+  var units = Array.from(document.querySelectorAll('#quorumList input:checked')).map(function(b){ return b.getAttribute('data-unit'); });
+  try { if (units.length) localStorage.setItem(QUORUM_KEY, JSON.stringify({ at: Date.now(), units: units })); else localStorage.removeItem(QUORUM_KEY); } catch (e) {}
+}
+function restoreQuorum_(){
+  var q = null;
+  try { q = JSON.parse(localStorage.getItem(QUORUM_KEY) || 'null'); } catch (e) {}
+  if (!q || !Array.isArray(q.units) || !(Date.now() - q.at < QUORUM_KEEP_MS)) return;
+  document.querySelectorAll('#quorumList input[type=checkbox]').forEach(function(b){
+    if (q.units.indexOf(b.getAttribute('data-unit')) >= 0) { b.checked = true; b.closest('.quorum-row').classList.add('checked'); }
+  });
+  recomputeQuorum(null);
+}
 function recomputeQuorum(checkbox){
   if (checkbox) {
     var owner = checkbox.getAttribute('data-owner');
@@ -820,6 +883,7 @@ function recomputeQuorum(checkbox){
     }
     var row = checkbox.closest('.quorum-row');
     if (row) row.classList.toggle('checked', checkbox.checked);
+    saveQuorum_();
   }
   var boxes = document.querySelectorAll('#quorumList input[type=checkbox]');
   var sum = 0, checkedCount = 0;
@@ -850,6 +914,7 @@ function resetQuorum(){
   document.querySelectorAll('#quorumList input[type=checkbox]').forEach(function(b){
     b.checked = false; var r = b.closest('.quorum-row'); if (r) r.classList.remove('checked');
   });
+  saveQuorum_();
   recomputeQuorum(null);
 }
 
@@ -1260,6 +1325,25 @@ function render(d){
       + '<h2>' + escapeHtml(d.role) + ' — Вход Б</h2></div>';
   }
 
+  // "Моите плащания" (28.12.2026): d.myPayments от code.js — само собствените, публикувани плащания. Последното се вижда
+  // веднага (при няколко обекта — сборът за последната дата), останалите — с натискане; обобщените стари суми са "Предишни
+  // плащания" без дата. Без данни/стар бекенд — нищо.
+  var myPayHtml = '', mp = d.myPayments;
+  if (mp) {
+    var mpRows = (mp.rows || []).map(function(p){ return [p.date + (p.unit ? ' · ' + shortUnit(p.unit) : ''), fmt(p.amount)]; });
+    var mpLast = (mp.rows || []).length ? mp.rows[0].date : '';
+    var mpLastSum = (mp.rows || []).reduce(function(s, p){ return p.date === mpLast ? s + p.amount : s; }, 0);
+    if (Math.abs(mp.earlier) > 0.005) mpRows.push(['Предишни плащания', fmt(mp.earlier)]);
+    if (mpRows.length) {
+      var mpHead = '<span class="mypay-title">Моите плащания</span><span class="mypay-last">'
+        + (mpLast ? escapeHtml(mpLast) + ' · ' : '') + '<b>' + (mpLast ? fmt(mpLastSum) : escapeHtml(mpRows[0][1])) + '</b></span>';
+      myPayHtml = mpRows.length === 1
+        ? '<div class="mypay"><div class="mypay-head">' + mpHead + '</div></div>'
+        : '<details class="mypay"><summary class="mypay-head">' + mpHead + '<span class="mypay-arrow">▾</span></summary>'
+          + mpRows.map(function(x){ return '<div class="mypay-row"><span>' + escapeHtml(x[0]) + '</span><b>' + escapeHtml(x[1]) + '</b></div>'; }).join('') + '</details>';
+    }
+  }
+
   // ---- Кворум на ОС — за всички от 04.12.2026 (собствениците — без имена; обектите на един собственик се
   // разпознават по u.group от бекенда, при стар бекенд — по името). На собствениците — само ако дяловете
   // (колона L) са въведени; Касиер/Домоуправител го виждат винаги (с бележка, ако липсват) ----
@@ -1269,7 +1353,7 @@ function render(d){
     var quorumRowsHtml = d.quorumRoster.map(function(u){
       var shareVal = Number(u.idealShare) || 0;
       return '<label class="quorum-row">'
-        + '<input type="checkbox" data-share="' + shareVal + '" data-owner="' + escapeHtml(u.group != null ? 'g' + u.group : (u.owner || '')) + '" onchange="recomputeQuorum(this)">'
+        + '<input type="checkbox" data-unit="' + escapeHtml(u.unit) + '" data-share="' + shareVal + '" data-owner="' + escapeHtml(u.group != null ? 'g' + u.group : (u.owner || '')) + '" onchange="recomputeQuorum(this)">'
         + '<span class="qr-unit">' + escapeHtml(shortUnit(u.unit)) + '</span>'
         + '<span class="qr-owner">' + escapeHtml(u.owner || '') + '</span>'
         + '<span class="qr-share">' + shareVal.toFixed(2) + '%</span>'
@@ -1299,15 +1383,16 @@ function render(d){
   var fullView = !!(d.isAdmin && d.role === FULL_VIEW_ROLE);
   document.getElementById('result').innerHTML = buildPortalNavHtml_(d.isAdmin, !!quorumHtml)
     + '<div id="imot">'
-    + ((SHOW_MY_UNIT || d.isAdmin) ? unitCardHtml + statStripHtml : '')
+    + ((SHOW_MY_UNIT || d.isAdmin) ? unitCardHtml + myPayHtml + statStripHtml : '')
     + runwayHtml
     + ((SHOW_QUARTER_VIEW_ALL || d.isAdmin) ? '<button class="admin-toggle" id="adminToggleBtn" onclick="toggleAdmin()" aria-expanded="false">'
-        + '<span>📊 Задължения — всички обекти</span>'
+        + '<span>📊 Задължения по обекти</span>'
         + '<span class="toggle-hint" id="adminToggleHint">▾</span></button>' : '')
     + '<div id="adminView" class="hidden"><div id="printSection">'
       + '<div class="print-date" id="printDate"></div>'
       + '<div class="admin-header"><h3>Задължения</h3>'
       + '<div style="display:flex;gap:8px"><button class="print-btn" id="dlExcelBtn" onclick="downloadDebtorsExcel()">⬇️ Свали Excel</button><button class="admin-close" onclick="toggleAdmin()">Затвори</button></div></div>'
+      + '<div class="debt-chips" id="debtChips"></div>'
       + '<div class="chart-box" id="allDebtorsBox"><canvas id="allDebtorsChart"></canvas></div>'
       + '<div class="chart-note" id="coveredNote" style="font-size:11.5px;margin-top:10px;text-align:left"></div>'
       + '</div></div>'
@@ -1327,7 +1412,7 @@ function render(d){
       + '<div style="font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:12px">Наличност в касата — кумулативно през последните 6 месеца.</div>'
       + '<div class="chart-card"><div class="chart-box" style="height:150px"><canvas id="cashChart"></canvas></div></div>' : '')
     + '</div>'
-    + ((SHOW_YEARLY || fullView) ? '<div class="section"><div class="section-title">Годишен отчет</div>' + yearlyHtml + '</div>' : '')
+    + (SHOW_YEARLY ? '<div class="section"><div class="section-title">Годишен отчет</div>' + yearlyHtml + '</div>' : '')
     + '</div>'
     + (SHOW_PROTOCOLS ? (
         '<div id="arhiv">'
@@ -1341,9 +1426,10 @@ function render(d){
     + '</div>'
     + quorumHtml
     + (d.isAdmin ? '<button class="export-btn" onclick="exportCsv()">📥 Изтегли всички данни (CSV)</button>' : '')
-    + '<div class="logout"><button onclick="location.reload()">Изход</button></div>';
+    + '<div class="logout"><button onclick="logout_()">Изход</button></div>';
 
   mrInit_(d);
+  restoreQuorum_();
   drawCharts(d);
 }
 
@@ -1441,32 +1527,59 @@ function drawFinanceCharts_(d){
 
 document.getElementById('code').addEventListener('keydown', function(e){ if (e.key === 'Enter') checkCode(); });
 
-// ---- PWA: service worker + install banner ----
+// ---- PWA: service worker + бутон „Добави портала на телефона“ ----
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
 }
-var __deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); __deferredInstallPrompt = e; showInstallBanner(false); });
-function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
-function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
-function lsGet_(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet_(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
-function showInstallBanner(iosMode){
-  if (isStandalone() || lsGet_('vhodB_installDismissed') === '1') return;
-  var banner = document.getElementById('installBanner');
-  var btn = document.getElementById('installBtn');
-  var text = document.getElementById('installText');
-  if (iosMode) { text.textContent = '📲 На iPhone: натисни Сподели, после "Добави към начален екран"'; btn.classList.add('hidden'); }
-  else { text.textContent = '📲 Добави портала на началния екран'; btn.classList.remove('hidden'); }
-  banner.classList.remove('hidden');
+
+// (28.12.2026, Мишо) Бутонът е под входа (след вход — най-долу), само на телефон/таблет и само ако порталът още не е добавен.
+// На Android отваря направо прозореца на браузъра; ако той не е наличен (и винаги на iPhone) — показва стъпките.
+// Имената на менютата са от помощта на Apple и Google на български (28.12.2026).
+var INSTALLED_KEY = 'vhodB_installed', __deferredInstallPrompt = null;
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS(){ // новите iPad се представят като Mac, но със сензорен екран
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+function isAndroid(){ return /android/i.test(navigator.userAgent); }
+function installedFlag_(on){ // само за Android: приложението и Chrome са с обща памет
+  try {
+    if (on === undefined) return localStorage.getItem(INSTALLED_KEY) === '1';
+    if (on) localStorage.setItem(INSTALLED_KEY, '1'); else localStorage.removeItem(INSTALLED_KEY);
+  } catch (e) {}
+  return false;
+}
+function installSteps_(){
+  var ua = navigator.userAgent, share = '<svg width="17" height="19" viewBox="0 0 17 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 12V1.5M5 4.7l3.5-3.4L12 4.7M5 7.5H2.5v10h12v-10H12"/></svg>';
+  if (isIOS()) return (/safari\//i.test(ua) ? [] : ['Отвори страницата в <b>Safari</b>'])
+    .concat(['Натисни ' + share + ' <b>Сподели</b> (или първо <b>⋯</b>)', 'Избери <b>Добави към Начален екран</b>', 'Натисни <b>Добави</b>']);
+  return (/; wv\)/i.test(ua) ? ['Отвори страницата в <b>Chrome</b>'] : [])
+    .concat(['Натисни <b>⋮</b> горе вдясно', 'Избери <b>Инсталиране и създаване на пряк път</b>', 'Натисни <b>Инсталиране</b>']);
+}
+function showInstall_(){
+  var show = (isIOS() || isAndroid()) && !isStandalone() && !installedFlag_();
+  document.getElementById('installBox').classList.toggle('hidden', !show);
 }
 function doInstall(){
-  if (!__deferredInstallPrompt) return;
-  __deferredInstallPrompt.prompt();
-  __deferredInstallPrompt.userChoice.then(function(){ __deferredInstallPrompt = null; dismissInstall(); });
+  var p = __deferredInstallPrompt;
+  if (p) { __deferredInstallPrompt = null; p.prompt(); return; }
+  var box = document.getElementById('installSteps'), open = box.classList.contains('hidden');
+  if (open) box.innerHTML = installSteps_().map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
+  box.classList.toggle('hidden', !open);
+  document.getElementById('installBtn').setAttribute('aria-expanded', String(open));
 }
-function dismissInstall(){ document.getElementById('installBanner').classList.add('hidden'); lsSet_('vhodB_installDismissed', '1'); }
-if (isIOS() && !isStandalone()) { showInstallBanner(true); }
+window.addEventListener('beforeinstallprompt', function(e){ // идва само ако порталът НЕ е инсталиран
+  if (!isAndroid()) return;
+  e.preventDefault(); __deferredInstallPrompt = e; installedFlag_(false); showInstall_();
+});
+window.addEventListener('appinstalled', function(){ installedFlag_(true); showInstall_(); });
+if (isStandalone()) installedFlag_(true);
+showInstall_();
+// "Запомни ме": има ли запомнен код, порталът се отваря направо (виж REMEMBER_KEY).
+if (savedCode_()) { document.getElementById('remember').checked = true; checkCode(); }
 </script>
 </body>
 </html>
